@@ -21,7 +21,7 @@ dff d0 (
 dff d1 (
 	.clk(clk & en),
 	.rst(rst),
-	.D((~state[0] ^ state[1])),
+	.D((state[5] | state[4] | state[3] | state[2] | state[1] | state[0]) & (~state[0] ^ state[1])),
 	.Default(1'b0),
 	.Q(c2)
 );
@@ -29,7 +29,7 @@ dff d1 (
 dff d2 (
 	.clk(clk & en),
 	.rst(rst),
-	.D(((~state[0] & ~state[1]) ^ state[2])),
+	.D((state[5] | state[4] | state[3] | state[2] | state[1] | state[0]) & ((~state[0] & ~state[1]) ^ state[2])),
 	.Default(1'b0),
 	.Q(c3)
 );
@@ -37,7 +37,7 @@ dff d2 (
 dff d3 (
 	.clk(clk & en),
 	.rst(rst),
-	.D(((~state[0] & ~state[1] & ~state[2]) ^ state[3])),
+	.D((state[5] | state[4] | state[3] | state[2] | state[1] | state[0]) & ((~state[0] & ~state[1] & ~state[2]) ^ state[3])),
 	.Default(1'b0),
 	.Q(c4)
 );
@@ -45,7 +45,7 @@ dff d3 (
 dff d4 (
 	.clk(clk & en),
 	.rst(rst),
-	.D(((~state[0] & ~state[1] & ~state[2] & ~state[3]) ^ state[4])),
+	.D((state[5] | state[4] | state[3] | state[2] | state[1] | state[0]) & ((~state[0] & ~state[1] & ~state[2] & ~state[3]) ^ state[4])),
 	.Default(1'b0),
 	.Q(c5)
 );
@@ -53,7 +53,7 @@ dff d4 (
 dff d5 (
 	.clk(clk & en),
 	.rst(rst),
-	.D(((~state[0] & ~state[1] & ~state[2] & ~state[3] & ~state[4]) ^ state[5])),
+	.D((state[5] | state[4] | state[3] | state[2] | state[1] | state[0]) & ((~state[0] & ~state[1] & ~state[2] & ~state[3] & ~state[4]) ^ state[5])),
 	.Default(1'b0),
 	.Q(c6)
 );
