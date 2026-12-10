@@ -6,7 +6,7 @@ module stopwatch(
     output [5:0] state     //6-bits to represent the highest number 59
 );
 
-wire match = state[5] & state[4] & state[3] & state[2] & clk;
+wire match = state[5] & state[4] & state[3] & state[2] & ~state[1] & ~state[0] & clk;
 wire c1, c2, c3, c4, c5, c6;
 
 dff d0 (
